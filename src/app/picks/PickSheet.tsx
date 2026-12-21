@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { kickoffLabel } from "@/lib/format";
 import type { Game, Pick, Side } from "@/lib/types";
+import TeamLogo from "@/components/TeamLogo";
 
 type Draft = { pick: Side | null; points: number | null };
 
@@ -164,12 +165,18 @@ export default function PickSheet({
                       type="button"
                       disabled={isLocked}
                       onClick={() => update(g.id, { pick: side })}
-                      className={`flex-1 rounded-lg border px-3 py-2 text-left text-sm ${
-                        selected ? "border-emerald-700 bg-emerald-50 font-semibold text-emerald-900" : "border-gray-300 bg-white"
-                      } ${isLocked ? "cursor-default" : "hover:border-emerald-600"}`}
+                      className={`flex flex-1 items-center gap-3 rounded-lg border-2 px-3 py-2 text-left text-sm transition ${
+                        selected
+                          ? "border-emerald-600 bg-emerald-50 font-semibold text-emerald-900 shadow-sm"
+                          : "border-gray-200 bg-white"
+                      } ${isLocked ? "cursor-default" : "hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow"}`}
                     >
-                      <span className="block text-xs text-gray-500">{side === "home" ? "Home" : "Away"}</span>
-                      {side === "home" ? g.home_team : g.away_team}
+                      <TeamLogo abbr={side === "home" ? g.home_abbr : g.away_abbr} size={36} />
+                      <span>
+                        <span className="block text-xs font-normal text-gray-500">{side === "home" ? "Home" : "Away"}</span>
+                        {side === "home" ? g.home_team : g.away_team}
+                      </span>
+                      {selected && <span className="ml-auto text-emerald-600">✓</span>}
                     </button>
                   );
                 })}

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { shortKickoff } from "@/lib/format";
 import { isCorrect, maxPossible, rankWeek, tiebreakerGame, weekIsComplete } from "@/lib/scoring";
 import type { Game, Pick, Profile, Tiebreaker, WeekScore } from "@/lib/types";
+import TeamLogo from "@/components/TeamLogo";
 
 type Live = { id: string; status: Game["status"]; detail: string | null; home_score: number | null; away_score: number | null };
 
@@ -115,15 +116,20 @@ export default function LiveWeek({
       cls = leading === p.pick ? "text-emerald-700" : "text-red-600";
     } else if (g.status === "canceled") cls = "text-gray-400 line-through";
     return (
-      <span className={`rounded px-1 ${cls}`}>
-        {team} {p.points}
+      <span className={`inline-flex items-center gap-1 rounded px-1 py-0.5 ${cls}`} title={team}>
+        <TeamLogo abbr={team} size={18} />
+        {p.points}
       </span>
     );
   }
 
   return (
     <div className="space-y-4">
-      {anyLive && <p className="text-xs text-emerald-700">● Live: scores refresh every 20 seconds</p>}
+      {anyLive && (
+        <p className="flex items-center gap-2 text-xs font-semibold text-red-600">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-red-600" /> LIVE · scores refresh every 20 seconds
+        </p>
+      )}
 
       <div className="card overflow-x-auto p-0">
         <table className="w-full text-sm">
@@ -145,7 +151,7 @@ export default function LiveWeek({
                   <Link href={`/players/${s.user_id}`} className="hover:underline">
                     {nameOf.get(s.user_id)}
                   </Link>
-                  {complete && i === 0 && <span className="ml-2 rounded bg-amber-100 px-1.5 text-xs text-amber-800">Week winner</span>}
+                  {complete && i === 0 && <span className="ml-2 rounded bg-amber-100 px-1.5 text-xs text-amber-800">🏆 Week winner</span>}
                 </td>
                 <td className="px-3 py-2 text-right font-semibold">{s.earned}</td>
                 <td className="px-3 py-2 text-right text-gray-500">{maxPossible(n, s.lost)}</td>
@@ -170,7 +176,12 @@ export default function LiveWeek({
               <th className="sticky left-0 bg-gray-50 px-3 py-2 text-left">Player</th>
               {games.map((g) => (
                 <th key={g.id} className="min-w-16 px-2 py-2 text-center font-normal">
-                  <div className="font-semibold">
+                  <div className="flex items-center justify-center gap-1 font-semibold">
+                    <TeamLogo abbr={g.away_abbr} size={20} />
+                    <span className="text-gray-400">@</span>
+                    <TeamLogo abbr={g.home_abbr} size={20} />
+                  </div>
+                  <div className="text-[10px] text-gray-500">
                     {g.away_abbr} @ {g.home_abbr}
                   </div>
                   <div className={g.status === "in_progress" ? "text-emerald-700" : "text-gray-400"}>

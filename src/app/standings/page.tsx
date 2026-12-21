@@ -33,7 +33,7 @@ export default async function StandingsPage() {
           <tbody>
             {standings.map((r, i) => (
               <tr key={r.user_id} className={`border-t border-gray-100 ${r.user_id === userId ? "bg-emerald-50/50" : ""}`}>
-                <td className="px-3 py-2 text-gray-400">{i + 1}</td>
+                <td className="px-3 py-2 text-gray-400">{["🥇", "🥈", "🥉"][i] ?? i + 1}</td>
                 <td className="px-3 py-2 font-medium whitespace-nowrap">
                   <Link href={`/players/${r.user_id}`} className="hover:underline">{name.get(r.user_id)}</Link>
                 </td>
@@ -56,7 +56,7 @@ export default async function StandingsPage() {
       </div>
 
       <div className="card">
-        <h2 className="mb-2 font-semibold">Weekly winners</h2>
+        <h2 className="mb-2 font-semibold">🏆 Weekly winners</h2>
         <ul className="grid grid-cols-2 gap-1 text-sm sm:grid-cols-3">
           {weeks.map((w) => (
             <li key={w}>

@@ -17,24 +17,24 @@ export default async function Nav() {
   if (me?.is_commissioner) links.push({ href: "/admin", label: "Commissioner" });
 
   return (
-    <header className="border-b border-gray-200 bg-white">
+    <header className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-emerald-700 text-white shadow">
       <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-        <Link href="/week" className="font-bold text-emerald-800">
-          Confidence Pool
+        <Link href="/week" className="flex items-center gap-2 text-lg font-extrabold tracking-tight">
+          <span aria-hidden>🏈</span> Confidence Pool
         </Link>
         <nav className="flex flex-wrap gap-3 text-sm">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="text-gray-700 hover:text-emerald-700">
+            <Link key={l.href} href={l.href} className="rounded px-2 py-1 text-emerald-50 hover:bg-white/10">
               {l.label}
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-3 text-sm text-gray-500">
-          <Link href="/settings" className="hover:text-emerald-700">
+        <div className="ml-auto flex items-center gap-3 text-sm text-emerald-100">
+          <Link href="/settings" className="hover:text-white">
             {me?.display_name ?? "Settings"}
           </Link>
           <form action="/auth/signout" method="post">
-            <button className="hover:text-emerald-700">Sign out</button>
+            <button className="hover:text-white">Sign out</button>
           </form>
         </div>
       </div>
