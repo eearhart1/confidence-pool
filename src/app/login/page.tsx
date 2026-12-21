@@ -46,7 +46,10 @@ function LoginForm() {
           <Link href="/forgot-password" className="text-emerald-700 hover:underline">Forgot password?</Link>
         </p>
       </form>
-      <p className="mt-4 text-center text-sm text-gray-500">New here? Ask the commissioner for an invite link.</p>
+      <p className="mt-4 text-center text-sm text-gray-500">
+        New here? Use the invite link from the commissioner, or{" "}
+        <Link href="/join" className="text-emerald-700 hover:underline">create an account</Link>.
+      </p>
     </div>
   );
 }
